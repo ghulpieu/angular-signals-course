@@ -1,6 +1,7 @@
 
 import express from 'express';
-import {Application} from "express";
+import cors from 'cors';
+import {Application, urlencoded} from "express";
 import {getAllCourses, getCourseById} from "./get-courses.route";
 import {searchLessons} from "./search-lessons.route";
 import {saveCourse} from './save-course.route';
@@ -9,14 +10,15 @@ import {createCourse} from "./create-course.route";
 import {deleteCourse} from "./delete-course.route";
 import {saveLesson} from "./save-lesson.route";
 
-const bodyParser = require('body-parser');
+//const bodyParser = require('body-parser');
 
 const app: Application = express();
 
-app.use(bodyParser.json());
+//app.use(bodyParser.json());
+app.use(express.json({}));
+app.use(urlencoded({extended: true}));
 
-const cors = require('cors');
-
+//const cors = require('cors');
 app.use(cors({origin: true}));
 
 app.route('/api/courses').get(getAllCourses);
