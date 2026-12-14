@@ -1,12 +1,21 @@
 {
+  "plugins": ["@trivago/prettier-plugin-sort-imports"],
+  "importOrderParserPlugins": ["typescript", "decorators-legacy"],
+  "importOrder": [
+    "<THIRD_PARTY_MODULES>",
+    "^\\.(?!.*\\.(c|sc)ss$).*$",
+    "^.*\\.(c|sc)ss$",
+    "^#src/[^/]+(/.*)?$",
+    "^#tests/[^/]+(/.*)?$"
+  ],
+  "importOrderSeparation": true,
+  "importOrderSortSpecifiers": true,
+  "importOrderCaseInsensitive": true,
   "printWidth": 100,
   "singleQuote": true,
-  "overrides": [
-    {
-      "files": "*.html",
-      "options": {
-        "parser": "angular"
-      }
-    }
-  ]
+  "endOfLine": "lf",
+  "semi": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "overrides": [{ "files": "*.html", "options": { "parser": "angular" } }]
 }
