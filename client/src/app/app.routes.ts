@@ -1,33 +1,32 @@
 import { Routes } from '@angular/router';
 
-// import { HomeComponent } from './home/home.component';
+import { Home } from './home/home';
+import { Lessons } from './lessons/lessons';
+import { LinkedSignalDemo } from './linked-signal-demo/linked-signal-demo';
 import { Login } from './login/login';
-
-// import { LessonsComponent } from './lessons/lessons.component';
-// import { ResourceDemoComponent } from './resource-demo/resource-demo.component';
-// import { LinkedSignalDemoComponent } from './linked-signal/linked-signal-demo.component';
+import { ResourceDemo } from './resource-demo/resource-demo';
 
 export const routes: Routes = [
-  // {
-  //   path: '',
-  //   component: HomeComponent,
-  // },
+  {
+    path: '',
+    component: Home,
+  },
   {
     path: 'login',
     component: Login,
   },
-  // {
-  //   path: 'lessons',
-  //   component: LessonsComponent,
-  // },
-  // {
-  //   path: 'shopping-cart',
-  //   component: LinkedSignalDemoComponent,
-  // },
-  // {
-  //   path: 'resource-demo',
-  //   component: ResourceDemoComponent,
-  // },
+  {
+    path: 'lessons',
+    component: Lessons,
+  },
+  {
+    path: 'shopping-cart',
+    component: LinkedSignalDemo,
+  },
+  {
+    path: 'resource-demo',
+    component: ResourceDemo,
+  },
   {
     path: '**',
     redirectTo: '/',

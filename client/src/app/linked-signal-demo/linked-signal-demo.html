@@ -1,0 +1,36 @@
+<div class="demo-container">
+  <h1>Shopping Cart</h1>
+
+  <div class="form-control">
+    <label for="select-course">Select Course</label>
+    <select
+      #course
+      id="select-course"
+      [value]="selectedCourse()"
+      (change)="onCourseSelected(course.value)"
+    >
+      @for (course of courses; track course.code) {
+        <option [value]="course.code">{{ course.title }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="form-control">
+    <label for="quantity">Quantity</label>
+    <input
+      #input
+      id="quantity"
+      max="10"
+      min="1"
+      type="number"
+      [value]="quantity()"
+      (change)="onQuantityChanged(input.value)"
+    />
+  </div>
+
+  <div class="form-actions">
+    <button class="btn" type="button" (click)="onArticleAdded()">Add To Cart</button>
+
+    <button class="btn" type="button">Reset</button>
+  </div>
+</div>
