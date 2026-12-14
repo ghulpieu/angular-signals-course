@@ -1,0 +1,12 @@
+.angular/
+.vscode/
+config/
+coverage/
+dist/
+bs-config.js
+eslint.config.ts
+pnpm-lock.yaml
+README.md
+vitest.config.mts
+*-audit.json
+*.md
