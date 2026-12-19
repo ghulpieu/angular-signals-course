@@ -3,6 +3,7 @@
 @use '@angular/material' as mat;
 // Plus imports for other components in your app.
 @use 'sass:meta';
+@use 'sass:math';
 
 // 1. Establish explicit layer prioritiy (lowest -> highest)
 @layer reset, base, utilities;
@@ -47,6 +48,10 @@ $angular-signals-course-theme: mat.m2-define-dark-theme(
 @include mat.all-component-themes($angular-signals-course-theme);
 
 /* You can add global styles to this file, and also import other style files */
+
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
 
 // html,
 // body {
