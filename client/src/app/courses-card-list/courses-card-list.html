@@ -1,0 +1,23 @@
+@for (course of courses(); track course.id; let i = $index) {
+  <div class="course-card">
+    <div class="course-header">
+      <span class="course-title">{{ course.title }}</span>
+    </div>
+    <img
+      height="287"
+      width="510"
+      [priority]="i < 8"
+      [ngSrc]="course.iconUrl"
+      alt=""
+      class="course-image"
+    />
+    <div class="course-description">
+      <p>{{ course.longDescription }}</p>
+    </div>
+    <div class="course-actions">
+      <button class="btn">VIEW COURSE</button>
+      <button class="btn">EDIT</button>
+      <img src="/icons/delete.svg" alt="Delete course" class="delete" />
+    </div>
+  </div>
+}

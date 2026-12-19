@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, Injector, signal } from '@angular/core';
+import { Component, computed, effect, inject, Injector, OnInit, signal } from '@angular/core';
 import {
   outputFromObservable,
   outputToObservable,
@@ -14,10 +14,69 @@ import { MessagesService } from '../messages/messages-service';
 import { ICourse, sortCoursesBySeqNo } from '../models/course';
 import { CoursesService } from '../services/courses-service';
 
+// import { CoursesSignalService } from '../services/courses-signal-service';
+// import { CoursesFetchService } from '../services/courses-fetch-service';
+
 @Component({
   selector: 'home',
   imports: [MatTabGroup, MatTab, CoursesCardList],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home {}
+export class Home {
+  // // Uses latest signal based httpResource to fetch backend data
+  /*   
+  private readonly coursesService = inject(CoursesSignalService);
+
+  readonly coursesResource = this.coursesService.coursesResource;
+  readonly courses = this.coursesResource.value;
+
+  constructor() {
+    effect(() => {
+      const err = this.coursesResource.error();
+      if (err) {
+        alert('Error loading courses!');
+        console.error(err);
+        return;
+      }
+      if (!this.coursesResource.isLoading()) {
+        console.log('All courses loaded:', this.courses());
+      }
+    });
+  }
+ */
+
+  // Uses HttpClient to fetch backend data
+  private coursesService = inject(CoursesService);
+
+  readonly #courses = signal<ICourse[]>([]);
+
+  readonly beginnerCourses = computed(() => {
+    const courses = this.#courses();
+    return courses.filter((course) => course.category === 'BEGINNER');
+  });
+
+  readonly advancedCourses = computed(() => {
+    const courses = this.#courses();
+    return courses.filter((course) => course.category === 'ADVANCED');
+  });
+
+  constructor() {
+    effect(() => {
+      console.log(`Beginner courses: `, this.beginnerCourses());
+      console.log(`Advanced courses: `, this.advancedCourses());
+    });
+
+    void this.loadCourses().then(() => console.log('All courses loaded:', this.#courses()));
+  }
+
+  async loadCourses(): Promise<void> {
+    try {
+      const courses = await this.coursesService.loadAllCourses();
+      this.#courses.set(courses.sort(sortCoursesBySeqNo));
+    } catch (err) {
+      alert(`Error loading courses!`);
+      console.error(err);
+    }
+  }
+}
