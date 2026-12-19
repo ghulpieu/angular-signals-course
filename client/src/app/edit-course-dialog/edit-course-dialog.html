@@ -1,21 +1,26 @@
 <loading />
 
-<div class="edit-course-form">
-  <h3>&nbsp;</h3>
+<div class="edit-course-form" [formGroup]="form">
+  <h3>{{ data.title }}</h3>
 
   <div class="form-control">
     <label for="course-title">Course title:</label>
-    <input id="course-title" placeholder="Enter course title" />
+    <input id="course-title" placeholder="Enter course title" formControlName="title" />
   </div>
 
   <div class="form-control">
     <label for="course-description">Course description:</label>
-    <textarea id="course-description" placeholder="Enter course description"> </textarea>
+    <textarea
+      id="course-description"
+      placeholder="Enter course description"
+      formControlName="longDescription"
+    >
+    </textarea>
   </div>
 
   <div class="form-control">
     <label for="course-category">Course category:</label>
-    <select id="course-category">
+    <select id="course-category" formControlName="category">
       <option value="BEGINNER">Beginners</option>
       <option value="INTERMEDIATE">Intermediate</option>
       <option value="ADVANCED">Advanced</option>
@@ -24,12 +29,12 @@
 
   <div class="form-control">
     <label for="course-image">Course image:</label>
-    <input id="course-image" placeholder="Enter course title" />
+    <input id="course-image" placeholder="Course image" formControlName="iconUrl" />
   </div>
 
   <div class="form-actions">
     <button class="btn" type="button">Save</button>
 
-    <button class="btn" type="button">Cancel</button>
+    <button class="btn" type="button" (click)="onClose()">Cancel</button>
   </div>
 </div>

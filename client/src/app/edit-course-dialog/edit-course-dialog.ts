@@ -1,11 +1,12 @@
 import { Component, effect, inject, signal } from '@angular/core';
-import { FormBuilder /* , ReactiveFormsModule */ } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
   MatDialogConfig,
   MatDialogRef,
 } from '@angular/material/dialog';
+import { firstValueFrom } from 'rxjs';
 
 import { CourseCategoryCombobox } from '../course-category-combobox/course-category-combobox';
 import { LoadingIndicator } from '../loading/loading';
@@ -13,16 +14,62 @@ import { ICourse } from '../models/course';
 import { CourseCategory } from '../models/course-category';
 import { IEditCourseDialogData } from '../models/edit-course-dialog-data';
 import { CoursesService } from '../services/courses-service';
+import { pxToRem } from '../shared/pipes/px-to-rem-pipe';
 
 @Component({
   selector: 'edit-course-dialog',
   standalone: true,
-  imports: [
-    LoadingIndicator,
-    // ReactiveFormsModule,
-    CourseCategoryCombobox,
-  ],
+  imports: [LoadingIndicator, ReactiveFormsModule, CourseCategoryCombobox],
   templateUrl: './edit-course-dialog.html',
   styleUrl: './edit-course-dialog.scss',
 })
-export class EditCourseDialog {}
+export class EditCourseDialog {
+  dialogRef = inject(MatDialogRef);
+
+  data: IEditCourseDialogData = inject(MAT_DIALOG_DATA);
+
+  fb = inject(FormBuilder);
+
+  form = this.fb.group({
+    title: [''],
+    longDescription: [''],
+    category: [''],
+    iconUrl: [''],
+  });
+
+  courseService = inject(CoursesService);
+
+  readonly category = signal<CourseCategory>('BEGINNER');
+
+  constructor() {
+    this.form.patchValue({
+      title: this.data.course?.title,
+      longDescription: this.data.course?.longDescription,
+      category: this.data.course?.category,
+      iconUrl: this.data.course?.iconUrl,
+    });
+    // this.category.set(this.data.course?.category ?? 'BEGINNER');
+    // effect(() => {
+    //   console.log(`Course category bi-directional binding: ${this.category()}`);
+    // });
+  }
+
+  onClose(): void {
+    this.dialogRef.close();
+  }
+}
+
+export async function openEditCourseDialog(
+  dialog: MatDialog,
+  data: IEditCourseDialogData,
+): Promise<unknown> {
+  const config = new MatDialogConfig();
+  config.disableClose = true;
+  config.autoFocus = true;
+  config.width = pxToRem(400);
+  config.data = data;
+
+  const close$ = dialog.open(EditCourseDialog, config).afterClosed();
+
+  return firstValueFrom(close$);
+}

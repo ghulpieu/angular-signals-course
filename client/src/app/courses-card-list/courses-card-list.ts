@@ -3,6 +3,7 @@ import { Component, inject, input, output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { RouterLink } from '@angular/router';
 
+import { openEditCourseDialog } from '../edit-course-dialog/edit-course-dialog';
 import { ICourse } from '../models/course';
 
 @Component({
@@ -13,4 +14,20 @@ import { ICourse } from '../models/course';
 })
 export class CoursesCardList {
   readonly courses = input.required<ICourse[]>();
+
+  dialog = inject(MatDialog);
+
+  async onEditCourse(course: ICourse): Promise<void> {
+    const newCourse = await openEditCourseDialog(this.dialog, {
+      mode: 'update',
+      title: 'Update Existing Course',
+      course,
+    });
+    if (!newCourse) {
+      return;
+    }
+    console.log(`Course edited:`, newCourse);
+  }
+
+  onCourseDeleted(course: ICourse): void {}
 }

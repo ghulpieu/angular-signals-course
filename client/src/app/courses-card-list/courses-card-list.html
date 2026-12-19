@@ -6,7 +6,7 @@
     <img
       height="287"
       width="510"
-      [priority]="i < 8"
+      [priority]="i < 4"
       [ngSrc]="course.iconUrl"
       alt=""
       class="course-image"
@@ -16,7 +16,7 @@
     </div>
     <div class="course-actions">
       <button class="btn">VIEW COURSE</button>
-      <button class="btn">EDIT</button>
+      <button class="btn" (click)="onEditCourse(course)">EDIT</button>
       <img src="/icons/delete.svg" alt="Delete course" class="delete" />
     </div>
   </div>
