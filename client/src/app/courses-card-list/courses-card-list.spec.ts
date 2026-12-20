@@ -1,3 +1,4 @@
+import { inputBinding } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CoursesCardList } from './courses-card-list';
@@ -11,7 +12,9 @@ describe('CoursesCardList', () => {
       imports: [CoursesCardList],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CoursesCardList);
+    fixture = TestBed.createComponent(CoursesCardList, {
+      bindings: [inputBinding('courses', () => [])],
+    });
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
