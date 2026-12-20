@@ -4,20 +4,20 @@
       <span class="course-title">{{ course.title }}</span>
     </div>
     <img
+      alt="Course image"
+      class="course-image"
       height="287"
       width="510"
-      [priority]="i < 4"
       [ngSrc]="course.iconUrl"
-      alt=""
-      class="course-image"
+      [priority]="i < 4"
     />
     <div class="course-description">
       <p>{{ course.longDescription }}</p>
     </div>
     <div class="course-actions">
-      <button class="btn">VIEW COURSE</button>
-      <button class="btn" (click)="onEditCourse(course)">EDIT</button>
-      <img src="/icons/delete.svg" alt="Delete course" class="delete" />
+      <button class="btn" type="button">VIEW COURSE</button>
+      <button class="btn" type="button" (click)="onEditCourse(course)">EDIT</button>
+      <img alt="Delete course" class="delete" src="/icons/delete.svg" />
     </div>
   </div>
 }

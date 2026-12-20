@@ -15,6 +15,8 @@ import { ICourse } from '../models/course';
 export class CoursesCardList {
   readonly courses = input.required<ICourse[]>();
 
+  readonly courseUpdated = output<ICourse>();
+
   dialog = inject(MatDialog);
 
   async onEditCourse(course: ICourse): Promise<void> {
@@ -27,7 +29,10 @@ export class CoursesCardList {
       return;
     }
     console.log(`Course edited:`, newCourse);
+    this.courseUpdated.emit(newCourse);
   }
 
-  onCourseDeleted(course: ICourse): void {}
+  onCourseDeleted(course: ICourse): void {
+    /*empty*/
+  }
 }

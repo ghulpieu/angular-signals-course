@@ -18,7 +18,6 @@ import { pxToRem } from '../shared/pipes/px-to-rem-pipe';
 
 @Component({
   selector: 'edit-course-dialog',
-  standalone: true,
   imports: [LoadingIndicator, ReactiveFormsModule, CourseCategoryCombobox],
   templateUrl: './edit-course-dialog.html',
   styleUrl: './edit-course-dialog.scss',
@@ -57,12 +56,30 @@ export class EditCourseDialog {
   onClose(): void {
     this.dialogRef.close();
   }
+
+  async onSave(): Promise<void> {
+    const courseProps = this.form.value as Partial<ICourse>;
+
+    if (this.data.mode === 'update') {
+      await this.saveCourse(this.data.course!.id, courseProps);
+    }
+  }
+
+  async saveCourse(courseId: string, changes: Partial<ICourse>): Promise<void> {
+    try {
+      const updatedCourse = await this.courseService.saveCourse(courseId, changes);
+      this.dialogRef.close(updatedCourse);
+    } catch (err: unknown) {
+      console.error(err);
+      alert(`Failed to save the course.`);
+    }
+  }
 }
 
 export async function openEditCourseDialog(
   dialog: MatDialog,
   data: IEditCourseDialogData,
-): Promise<unknown> {
+): Promise<ICourse> {
   const config = new MatDialogConfig();
   config.disableClose = true;
   config.autoFocus = true;

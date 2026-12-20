@@ -5,22 +5,22 @@
 
   <div class="form-control">
     <label for="course-title">Course title:</label>
-    <input id="course-title" placeholder="Enter course title" formControlName="title" />
+    <input formControlName="title" id="course-title" placeholder="Enter course title" />
   </div>
 
   <div class="form-control">
     <label for="course-description">Course description:</label>
     <textarea
+      formControlName="longDescription"
       id="course-description"
       placeholder="Enter course description"
-      formControlName="longDescription"
     >
     </textarea>
   </div>
 
   <div class="form-control">
     <label for="course-category">Course category:</label>
-    <select id="course-category" formControlName="category">
+    <select formControlName="category" id="course-category">
       <option value="BEGINNER">Beginners</option>
       <option value="INTERMEDIATE">Intermediate</option>
       <option value="ADVANCED">Advanced</option>
@@ -29,11 +29,11 @@
 
   <div class="form-control">
     <label for="course-image">Course image:</label>
-    <input id="course-image" placeholder="Course image" formControlName="iconUrl" />
+    <input formControlName="iconUrl" id="course-image" placeholder="Course image" />
   </div>
 
   <div class="form-actions">
-    <button class="btn" type="button">Save</button>
+    <button class="btn" type="button" (click)="onSave()">Save</button>
 
     <button class="btn" type="button" (click)="onClose()">Cancel</button>
   </div>
