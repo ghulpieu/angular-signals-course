@@ -10,6 +10,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { CourseCategoryCombobox } from '../course-category-combobox/course-category-combobox';
 import { LoadingIndicator } from '../loading/loading';
+import { MessagesService } from '../messages/messages-service';
 import { ICourse } from '../models/course';
 import { CourseCategory } from '../models/course-category';
 import { IEditCourseDialogData } from '../models/edit-course-dialog-data';
@@ -23,6 +24,9 @@ import { pxToRem } from '../shared/pipes/px-to-rem-pipe';
   styleUrl: './edit-course-dialog.scss',
 })
 export class EditCourseDialog {
+  private courseService = inject(CoursesService);
+  private messagesService = inject(MessagesService);
+
   dialogRef = inject(MatDialogRef);
 
   data: IEditCourseDialogData = inject(MAT_DIALOG_DATA);
@@ -35,8 +39,6 @@ export class EditCourseDialog {
     category: [''],
     iconUrl: [''],
   });
-
-  courseService = inject(CoursesService);
 
   readonly category = signal<CourseCategory>('BEGINNER');
 
@@ -73,7 +75,7 @@ export class EditCourseDialog {
       this.dialogRef.close(newCourse);
     } catch (err) {
       console.error(err);
-      alert(`Error creating course`);
+      this.messagesService.showMessage(`Error creating course!`, 'error');
     }
   }
 
@@ -83,7 +85,7 @@ export class EditCourseDialog {
       this.dialogRef.close(updatedCourse);
     } catch (err: unknown) {
       console.error(err);
-      alert(`Failed to save the course.`);
+      this.messagesService.showMessage(`Failed to save the course!`, 'error');
     }
   }
 }

@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { MessagesService } from './messages-service';
 
@@ -9,4 +9,12 @@ import { MessagesService } from './messages-service';
   templateUrl: './messages.html',
   imports: [NgClass],
 })
-export class Messages {}
+export class Messages {
+  messageService = inject(MessagesService);
+
+  message = this.messageService.message;
+
+  onClose(): void {
+    this.messageService.clear();
+  }
+}

@@ -1,0 +1,8 @@
+@if (message(); as msg) {
+  <div class="messages-container">
+    <div class="message" [ngClass]="msg.severity">
+      {{ msg.text }}
+      <img src="/icons/close.svg" alt="Close message" class="close" (click)="onClose()" />
+    </div>
+  </div>
+}

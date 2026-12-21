@@ -50,6 +50,7 @@ export class Home {
 
   // Uses HttpClient to fetch backend data
   private coursesService = inject(CoursesService);
+  private messagesService = inject(MessagesService);
 
   readonly #courses = signal<ICourse[]>([]);
 
@@ -65,8 +66,6 @@ export class Home {
     return courses.filter((course) => course.category === 'ADVANCED');
   });
 
-  loadingService = inject(LoadingService);
-
   constructor() {
     effect(() => {
       console.log(`Beginner courses: `, this.beginnerCourses());
@@ -81,8 +80,8 @@ export class Home {
       const courses = await this.coursesService.loadAllCourses();
       this.#courses.set(courses.sort(sortCoursesBySeqNo));
     } catch (err) {
-      alert(`Error loading courses!`);
       console.error(err);
+      this.messagesService.showMessage(`Error loading courses!`, 'error');
     }
   }
 
@@ -102,7 +101,7 @@ export class Home {
       this.#courses.set(newCourses);
     } catch (err) {
       console.error(err);
-      alert(`Error deleting course`);
+      this.messagesService.showMessage(`Error deleting course!`, 'error');
     }
   }
 
