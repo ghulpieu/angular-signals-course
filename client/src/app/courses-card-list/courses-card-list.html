@@ -22,18 +22,20 @@
     <div class="course-actions">
       <button class="btn" type="button">VIEW COURSE</button>
       <button class="btn" type="button" (click)="onEditCourse(course)">EDIT</button>
-      <img
-        alt="Delete course"
-        class="delete"
-        src="/icons/delete.svg"
+      <button
+        aria-label="Delete course"
+        class="delete-btn"
+        type="button"
         (click)="onCourseDeleted(course)"
-      />
+      >
+        <img alt="" class="delete" src="/icons/delete.svg" />
+      </button>
     </div>
   </div>
 }
 
 <!-- IMAGE BLUEPRINT -->
-<ng-template #courseImg let-url="url" let-priority="priority">
+<ng-template #courseImg let-priority="priority" let-url="url">
   <img
     alt="Course image"
     class="course-image"
