@@ -11,6 +11,7 @@ import { catchError, from, throwError } from 'rxjs';
 
 import { CoursesCardList } from '../courses-card-list/courses-card-list';
 import { openEditCourseDialog } from '../edit-course-dialog/edit-course-dialog';
+import { LoadingService } from '../loading/loading-service';
 import { MessagesService } from '../messages/messages-service';
 import { ICourse, sortCoursesBySeqNo } from '../models/course';
 import { CoursesService } from '../services/courses-service';
@@ -64,6 +65,8 @@ export class Home {
     return courses.filter((course) => course.category === 'ADVANCED');
   });
 
+  loadingService = inject(LoadingService);
+
   constructor() {
     effect(() => {
       console.log(`Beginner courses: `, this.beginnerCourses());
@@ -75,11 +78,15 @@ export class Home {
 
   async loadCourses(): Promise<void> {
     try {
+      this.loadingService.loadingOn();
+
       const courses = await this.coursesService.loadAllCourses();
       this.#courses.set(courses.sort(sortCoursesBySeqNo));
     } catch (err) {
       alert(`Error loading courses!`);
       console.error(err);
+    } finally {
+      this.loadingService.loadingOff();
     }
   }
 
