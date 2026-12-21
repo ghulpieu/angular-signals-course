@@ -10,6 +10,7 @@ import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { catchError, from, throwError } from 'rxjs';
 
 import { CoursesCardList } from '../courses-card-list/courses-card-list';
+import { openEditCourseDialog } from '../edit-course-dialog/edit-course-dialog';
 import { MessagesService } from '../messages/messages-service';
 import { ICourse, sortCoursesBySeqNo } from '../models/course';
 import { CoursesService } from '../services/courses-service';
@@ -50,6 +51,8 @@ export class Home {
   private coursesService = inject(CoursesService);
 
   readonly #courses = signal<ICourse[]>([]);
+
+  dialog = inject(MatDialog);
 
   readonly beginnerCourses = computed(() => {
     const courses = this.#courses();
@@ -98,5 +101,15 @@ export class Home {
       console.error(err);
       alert(`Error deleting course`);
     }
+  }
+
+  async onAddCourse(): Promise<void> {
+    const newCourse = await openEditCourseDialog(this.dialog, {
+      mode: 'create',
+      title: 'Create New Course',
+    });
+
+    const newCourses = [...this.#courses(), newCourse];
+    this.#courses.set(newCourses);
   }
 }
