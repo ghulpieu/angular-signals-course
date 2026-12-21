@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { Component, inject, input, output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { RouterLink } from '@angular/router';
@@ -8,7 +8,7 @@ import { ICourse } from '../models/course';
 
 @Component({
   selector: 'courses-card-list',
-  imports: [RouterLink, NgOptimizedImage],
+  imports: [RouterLink, NgOptimizedImage, NgTemplateOutlet],
   templateUrl: './courses-card-list.html',
   styleUrl: './courses-card-list.scss',
 })
@@ -16,6 +16,8 @@ export class CoursesCardList {
   readonly courses = input.required<ICourse[]>();
 
   readonly courseUpdated = output<ICourse>();
+
+  readonly courseDeleted = output<string>();
 
   dialog = inject(MatDialog);
 
@@ -33,6 +35,6 @@ export class CoursesCardList {
   }
 
   onCourseDeleted(course: ICourse): void {
-    /*empty*/
+    this.courseDeleted.emit(course.id);
   }
 }

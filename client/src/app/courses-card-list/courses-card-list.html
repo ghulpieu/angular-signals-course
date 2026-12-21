@@ -3,21 +3,42 @@
     <div class="course-header">
       <span class="course-title">{{ course.title }}</span>
     </div>
-    <img
-      alt="Course image"
-      class="course-image"
-      height="287"
-      width="510"
-      [ngSrc]="course.iconUrl"
-      [priority]="i < 4"
-    />
+
+    @if (course.iconUrl) {
+      @if (i < 4) {
+        <ng-container
+          *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: true }"
+        />
+      } @else {
+        <ng-container
+          *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: false }"
+        />
+      }
+    }
+
     <div class="course-description">
       <p>{{ course.longDescription }}</p>
     </div>
     <div class="course-actions">
       <button class="btn" type="button">VIEW COURSE</button>
       <button class="btn" type="button" (click)="onEditCourse(course)">EDIT</button>
-      <img alt="Delete course" class="delete" src="/icons/delete.svg" />
+      <img
+        alt="Delete course"
+        class="delete"
+        src="/icons/delete.svg"
+        (click)="onCourseDeleted(course)"
+      />
     </div>
   </div>
 }
+
+<ng-template #courseImg let-url="url" let-priority="priority">
+  <img
+    alt="Course image"
+    class="course-image"
+    height="287"
+    width="510"
+    [ngSrc]="url"
+    [priority]="priority"
+  />
+</ng-template>

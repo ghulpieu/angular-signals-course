@@ -36,7 +36,7 @@ export class CoursesService {
   }
 
   async deleteCourse(courseId: string): Promise<object> {
-    const delete$ = this.http.delete(`${this.env.apiRoot}/${courseId}`);
+    const delete$ = this.http.delete(`${this.env.apiRoot}/courses/${courseId}`);
 
     // Return the Promise since there is no try-catch block
     return firstValueFrom(delete$);
