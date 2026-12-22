@@ -1,47 +1,118 @@
+// .messages-container {
+//   display: flex;
+//   position: relative;
+//   margin-top: 20px;
+//   justify-content: center;
+//   padding-bottom: 10px;
+// }
+
+// .message {
+//   min-width: 350px;
+//   padding: 20px;
+//   position: relative;
+//   border-radius: 10px;
+//   font-size: 16px;
+// }
+
+// .message.error {
+//   color: white;
+//   background-color: #fc00ba;
+//   border: 1px solid #50277c;
+// }
+
+// .message.info {
+//   color: white;
+//   background-color: #2176f7;
+//   border: 1px solid #50277c;
+// }
+
+// .message.warning {
+//   color: black;
+//   background-color: #fcec01;
+//   border: 1px solid #50277c;
+// }
+
+// .message.success {
+//   color: black;
+//   background-color: #4ad700;
+//   border: 1px solid #50277c;
+// }
+
+// .close-btn {
+//   background: transparent;
+//   border: none;
+//   padding: 0;
+//   cursor: pointer;
+//   display: inline-flex;
+//   align-items: center;
+//   justify-content: center;
+// }
+
+// .close {
+//   position: absolute;
+//   right: 10px;
+//   top: 10px;
+//   max-height: 20px;
+// }
 .messages-container {
   display: flex;
-  position: relative;
-  margin-top: 20px;
   justify-content: center;
+  margin-top: 20px;
   padding-bottom: 10px;
 }
 
 .message {
+  /* Default theme variables (fallback to info) */
+  --msg-bg: #2176f7;
+  --msg-color: #ffffff;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+
   min-width: 350px;
-  padding: 20px;
-  position: relative;
+  padding: 16px 20px;
   border-radius: 10px;
-  font-size: 16px;
-}
-
-.message.error {
-  color: white;
-  background-color: #fc00ba;
   border: 1px solid #50277c;
+  font-size: 1rem;
+
+  background-color: var(--msg-bg);
+  color: var(--msg-color);
+
+  /* Severity variants */
+  &.error {
+    --msg-bg: #fc00ba;
+  }
+
+  &.info {
+    --msg-bg: #2176f7;
+  }
+
+  &.warning {
+    --msg-bg: #fcec01;
+    --msg-color: #000000;
+  }
+
+  &.success {
+    --msg-bg: #4ad700;
+    --msg-color: #000000;
+  }
 }
 
-.message.info {
-  color: white;
-  background-color: #2176f7;
-  border: 1px solid #50277c;
-}
+.close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 
-.message.warning {
-  color: black;
-  background-color: #fcec01;
-  border: 1px solid #50277c;
-}
-
-.message.success {
-  color: black;
-  background-color: #4ad700;
-  border: 1px solid #50277c;
-}
-
-.close {
-  position: absolute;
-  right: 10px;
-  top: 10px;
+  padding: 0;
+  background: transparent;
+  border: none;
   cursor: pointer;
-  max-height: 20px;
+
+  & img {
+    width: 20px;
+    height: 20px;
+  }
 }

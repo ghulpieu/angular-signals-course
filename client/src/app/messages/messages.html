@@ -1,8 +1,10 @@
 @if (message(); as msg) {
   <div class="messages-container">
     <div class="message" [class]="msg.severity">
-      {{ msg.text }}
-      <img alt="Close message" class="close" src="/icons/close.svg" (click)="onClose()" />
+      <span class="message-text">{{ msg.text }}</span>
+      <button aria-label="Close message" class="close-btn" type="button" (click)="onClose()">
+        <img alt="" src="/icons/close.svg" />
+      </button>
     </div>
   </div>
 }
