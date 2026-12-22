@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { isUserAuthenticated } from './guards/auth-guard';
 import { Home } from './home/home';
 import { Lessons } from './lessons/lessons';
 import { LinkedSignalDemo } from './linked-signal-demo/linked-signal-demo';
@@ -10,6 +11,7 @@ export const routes: Routes = [
   {
     path: '',
     component: Home,
+    canActivate: [isUserAuthenticated],
   },
   {
     path: 'login',
