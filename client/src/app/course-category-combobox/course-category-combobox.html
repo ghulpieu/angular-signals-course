@@ -1,7 +1,12 @@
 <div class="form-control">
-  <label for="category"></label>
+  <label for="category-select">{{ label() }}</label>
 
-  <select #category id="category">
+  <select
+    #category
+    id="category-select"
+    [value]="value()"
+    (change)="onCategoryChanged(category.value)"
+  >
     <option value="BEGINNER">Beginners</option>
     <option value="INTERMEDIATE">Intermediate</option>
     <option value="ADVANCED">Advanced</option>

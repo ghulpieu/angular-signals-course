@@ -18,14 +18,7 @@
     </textarea>
   </div>
 
-  <div class="form-control">
-    <label for="course-category">Course category:</label>
-    <select formControlName="category" id="course-category">
-      <option value="BEGINNER">Beginners</option>
-      <option value="INTERMEDIATE">Intermediate</option>
-      <option value="ADVANCED">Advanced</option>
-    </select>
-  </div>
+  <course-category-combobox label="Course category" [(value)]="category" />
 
   <div class="form-control">
     <label for="course-image">Course image:</label>

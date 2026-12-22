@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 
 import { CourseCategory } from '../models/course-category';
 
@@ -8,4 +8,12 @@ import { CourseCategory } from '../models/course-category';
   styleUrl: './course-category-combobox.scss',
   templateUrl: './course-category-combobox.html',
 })
-export class CourseCategoryCombobox {}
+export class CourseCategoryCombobox {
+  readonly label = input.required<string>();
+
+  readonly value = model.required<CourseCategory>();
+
+  onCategoryChanged(category: string): void {
+    this.value.set(category as CourseCategory);
+  }
+}
