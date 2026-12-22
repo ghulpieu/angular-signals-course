@@ -1,3 +1,10 @@
 mat-icon {
   margin-bottom: -5px;
 }
+
+mat-nav-list {
+  mat-action-list {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}

@@ -22,10 +22,12 @@
       </a>
 
       @if (isLoggedIn()) {
-        <a mat-list-item (click)="onLogout()">
-          <mat-icon>exit_to_app</mat-icon>
-          <span>Logout</span>
-        </a>
+        <mat-action-list>
+          <button mat-list-item type="button" (click)="onLogout()">
+            <mat-icon>exit_to_app</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-action-list>
       } @else {
         <a mat-list-item routerLink="login">
           <mat-icon>account_circle</mat-icon>

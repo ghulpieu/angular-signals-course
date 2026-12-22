@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { MatListItem, MatNavList } from '@angular/material/list';
+import { MatActionList, MatListItem, MatNavList } from '@angular/material/list';
 import { MatSidenav, MatSidenavContainer } from '@angular/material/sidenav';
 import { MatToolbar } from '@angular/material/toolbar';
 import { RouterLink, RouterOutlet } from '@angular/router';
@@ -16,8 +16,9 @@ import { AuthService } from './services/auth-service';
     RouterOutlet,
     MatSidenavContainer,
     MatSidenav,
-    MatNavList,
+    MatActionList,
     MatListItem,
+    MatNavList,
     MatIcon,
     RouterLink,
     MatToolbar,
