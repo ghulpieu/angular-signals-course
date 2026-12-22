@@ -1,12 +1,13 @@
 @use 'styles/button';
+@use 'styles/functions' as *;
 
 @include button.buttonStyles();
 
 .courses-panel {
-  max-width: 400px;
+  max-width: rem(400px);
   margin: 0 auto;
 }
 
 button {
-  margin-right: 10px;
+  margin-right: rem(10);
 }

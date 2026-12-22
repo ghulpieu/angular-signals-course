@@ -1,0 +1,11 @@
+// src/styles/_functions.scss
+@use 'sass:math';
+
+@function rem($px) {
+  @if not math.is-unitless($px) {
+    // If $px has a unit (e.g., 16px), divide by 1px to make it unitless (16)
+    $px: math.div($px, ($px * 0 + 1));
+  }
+
+  @return math.div($px, 16) * 1rem;
+}
