@@ -1,21 +1,26 @@
 <div class="login">
-  <div class="login-form">
+  <div class="login-form" [formGroup]="form">
     <h3>Login</h3>
 
     <div class="form-control">
       <label for="email">Email:</label>
-      <input id="email" placeholder="Enter your email" />
+      <input formControlName="email" id="email" placeholder="Enter your email" />
     </div>
 
     <div class="form-control">
       <label for="password">Password:</label>
-      <input id="pasword" placeholder="Enter your password" type="password" />
+      <input
+        formControlName="password"
+        id="pasword"
+        placeholder="Enter your password"
+        type="password"
+      />
     </div>
   </div>
 
   <div class="form-actions">
     <button class="btn" routerLink="/home" type="button">Home</button>
 
-    <button class="btn" type="button">Login</button>
+    <button class="btn" type="button" (click)="onLogin()">Login</button>
   </div>
 </div>

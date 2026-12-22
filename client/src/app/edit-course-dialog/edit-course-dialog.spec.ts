@@ -28,7 +28,7 @@ describe('EditCourseDialog', () => {
     iconUrl: 'https://example.com',
   } as ICourse;
 
-  const setupTestBed = async (dialogData: IEditCourseDialogData) => {
+  const setupTestBed = async (dialogData: IEditCourseDialogData): Promise<void> => {
     mockDialogRef = { close: vi.fn() };
     mockCoursesService = {
       createCourse: vi.fn(),
@@ -107,7 +107,9 @@ describe('EditCourseDialog', () => {
     });
 
     it('should show an error message and not close dialog when saveCourse fails', async () => {
-      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {
+        /*empty*/
+      });
       mockCoursesService.saveCourse.mockRejectedValue(new Error('Network error'));
 
       await component.onSave();
@@ -144,7 +146,9 @@ describe('EditCourseDialog', () => {
     });
 
     it('should show an error message and not close dialog when createCourse fails', async () => {
-      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {
+        /*empty*/
+      });
       mockCoursesService.createCourse.mockRejectedValue(new Error('Create failed'));
 
       await component.onSave();

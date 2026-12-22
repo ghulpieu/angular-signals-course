@@ -8,6 +8,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 import { LoadingIndicator } from './loading/loading';
 import { Messages } from './messages/messages';
+import { AuthService } from './services/auth-service';
 
 @Component({
   selector: 'root',
@@ -27,4 +28,12 @@ import { Messages } from './messages/messages';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  authService = inject(AuthService);
+
+  isLoggedIn = this.authService.isLoggedIn;
+
+  async onLogout(): Promise<void> {
+    await this.authService.logout();
+  }
+}

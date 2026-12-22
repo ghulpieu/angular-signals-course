@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
 import { MessagesService } from './messages-service';
@@ -7,7 +6,7 @@ import { MessagesService } from './messages-service';
   selector: 'messages',
   styleUrl: './messages.scss',
   templateUrl: './messages.html',
-  imports: [NgClass],
+  imports: [],
 })
 export class Messages {
   messageService = inject(MessagesService);

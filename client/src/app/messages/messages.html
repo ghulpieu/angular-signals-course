@@ -1,8 +1,8 @@
 @if (message(); as msg) {
   <div class="messages-container">
-    <div class="message" [ngClass]="msg.severity">
+    <div class="message" [class]="msg.severity">
       {{ msg.text }}
-      <img src="/icons/close.svg" alt="Close message" class="close" (click)="onClose()" />
+      <img alt="Close message" class="close" src="/icons/close.svg" (click)="onClose()" />
     </div>
   </div>
 }
