@@ -6,7 +6,7 @@ import {
   toSignal,
 } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
-import { MatTab, MatTabGroup } from '@angular/material/tabs';
+import { MatTab, MatTabContent, MatTabGroup } from '@angular/material/tabs';
 import { catchError, from, throwError } from 'rxjs';
 
 import { CoursesCardList } from '../courses-card-list/courses-card-list';
@@ -21,7 +21,7 @@ import { CoursesService } from '../services/courses-service';
 
 @Component({
   selector: 'home',
-  imports: [MatTabGroup, MatTab, CoursesCardList],
+  imports: [MatTabGroup, MatTab, CoursesCardList, MatTabContent],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

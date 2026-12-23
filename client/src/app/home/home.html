@@ -3,7 +3,7 @@
 
   <button class="btn" type="button" (click)="onAddCourse()">Add Course</button>
 
-  <mat-tab-group>
+  <mat-tab-group preserveContent>
     <mat-tab label="Beginners">
       <courses-card-list
         [courses]="beginnerCourses()"
@@ -13,19 +13,17 @@
     </mat-tab>
 
     <mat-tab label="Advanced">
-      <!-- NOTE: inactive mat-tab panels don't render their DOM layout
-           immediately, causing NgOptimized to fail its CSS position check
-      -->
-      @defer (on viewport) {
-        <courses-card-list
-          [courses]="advancedCourses()"
-          (courseDeleted)="onCourseDeleted($event)"
-          (courseUpdated)="onCourseUpdated($event)"
-        />
-      } @placeholder {
-        <!-- Placeholder needs a minimum height so @defer can detect viewport entry -->
-        <div style="min-height: 200px"></div>
-      }
+      <ng-template matTabContent>
+        @defer (on immediate) {
+          <courses-card-list
+            [courses]="advancedCourses()"
+            (courseDeleted)="onCourseDeleted($event)"
+            (courseUpdated)="onCourseUpdated($event)"
+          />
+        } @placeholder {
+          <p>Loading courses...</p>
+        }
+      </ng-template>
     </mat-tab>
   </mat-tab-group>
 </div>
