@@ -14,9 +14,15 @@
 }
 
 .course-image {
+  position: relative; // Required anchor for NgOptimizedImage 'fill'
   width: 100%;
-  height: auto;
-  object-fit: cover;
+  aspect-ratio: 16 / 9; // Matches your original 510x287 ratio without needing a fixed px height
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    object-position: center;
+  }
 }
 
 .course-description {

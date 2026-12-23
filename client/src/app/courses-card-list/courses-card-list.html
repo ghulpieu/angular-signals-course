@@ -5,21 +5,15 @@
     </div>
 
     @if (course.iconUrl) {
-      <!-- IMAGE STAMP -->
-      @if (i < 4) {
-        <ng-container
-          *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: true }"
-        />
-      } @else {
-        <ng-container
-          *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: false }"
-        />
-      }
+      <ng-container
+        *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: i < 4 }"
+      />
     }
 
     <div class="course-description">
       <p>{{ course.longDescription }}</p>
     </div>
+
     <div class="course-actions">
       <button class="btn" type="button" [routerLink]="['courses', course.id]">VIEW COURSE</button>
       <button class="btn" type="button" (click)="onEditCourse(course)">EDIT</button>
@@ -37,12 +31,7 @@
 
 <!-- IMAGE BLUEPRINT -->
 <ng-template #courseImg let-priority="priority" let-url="url">
-  <img
-    alt="Course image"
-    class="course-image"
-    height="287"
-    width="510"
-    [ngSrc]="url"
-    [priority]="priority"
-  />
+  <div class="course-image">
+    <img alt="Course image" fill [ngSrc]="url" [priority]="priority" />
+  </div>
 </ng-template>
