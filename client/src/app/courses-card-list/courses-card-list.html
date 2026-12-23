@@ -5,9 +5,15 @@
     </div>
 
     @if (course.iconUrl) {
-      <ng-container
-        *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: i < 4 }"
-      />
+      @if (i < 4) {
+        <ng-container
+          *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: true }"
+        />
+      } @else {
+        <ng-container
+          *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: false }"
+        />
+      }
     }
 
     <div class="course-description">
