@@ -1,16 +1,11 @@
 <div class="course-container">
-  @if (course()) {
+  @if (course(); as course) {
     <div class="course-header">
-      <h1>{{ course()?.title }}</h1>
-      @if (course()?.iconUrl; as iconUrl) {
-        <img
-          alt="Course image"
-          class="course-image"
-          height="527"
-          priority
-          width="960"
-          [ngSrc]="iconUrl"
-        />
+      <h1>{{ course.title }}</h1>
+      @if (course.iconUrl; as iconUrl) {
+        <div class="course-image">
+          <img alt="Course image" fill priority [ngSrc]="iconUrl" />
+        </div>
       }
     </div>
   }
