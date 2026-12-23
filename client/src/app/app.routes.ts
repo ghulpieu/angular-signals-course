@@ -1,5 +1,8 @@
 import { Routes } from '@angular/router';
 
+import { Course } from './course/course';
+import { courseLessonsResolver } from './course/course-lessons-resolver';
+import { courseResolver } from './course/course-resolver';
 import { isUserAuthenticated } from './guards/auth-guard';
 import { Home } from './home/home';
 import { Lessons } from './lessons/lessons';
@@ -12,6 +15,12 @@ export const routes: Routes = [
     path: '',
     component: Home,
     canActivate: [isUserAuthenticated],
+  },
+  {
+    path: 'courses/:courseId',
+    component: Course,
+    canActivate: [isUserAuthenticated],
+    resolve: { course: courseResolver, lessons: courseLessonsResolver },
   },
   {
     path: 'login',

@@ -21,6 +21,13 @@ export class CoursesService {
     return response.courses;
   }
 
+  async getCourseById(courseId: string): Promise<ICourse> {
+    const course$ = this.http.get<ICourse>(`${this.env.apiRoot}/courses/${courseId}`);
+
+    // Return the Promise since there is no try-catch block
+    return await firstValueFrom(course$);
+  }
+
   async createCourse(course: Partial<ICourse>): Promise<ICourse> {
     const course$ = this.http.post<ICourse>(`${this.env.apiRoot}/courses`, course);
 

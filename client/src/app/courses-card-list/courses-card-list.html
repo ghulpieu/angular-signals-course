@@ -5,6 +5,7 @@
     </div>
 
     @if (course.iconUrl) {
+      <!-- IMAGE STAMP -->
       @if (i < 4) {
         <ng-container
           *ngTemplateOutlet="courseImg; context: { url: course.iconUrl, priority: true }"
@@ -20,7 +21,7 @@
       <p>{{ course.longDescription }}</p>
     </div>
     <div class="course-actions">
-      <button class="btn" type="button">VIEW COURSE</button>
+      <button class="btn" type="button" [routerLink]="['courses', course.id]">VIEW COURSE</button>
       <button class="btn" type="button" (click)="onEditCourse(course)">EDIT</button>
       <button
         aria-label="Delete course"
