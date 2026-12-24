@@ -1,4 +1,13 @@
-import { Component, computed, effect, inject, Injector, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import {
   outputFromObservable,
   outputToObservable,
@@ -66,7 +75,13 @@ export class Home {
     return courses.filter((course) => course.category === 'ADVANCED');
   });
 
+  readonly beginnersList = viewChild<CoursesCardList>('beginnersList');
+
   constructor() {
+    effect(() => {
+      console.log(`beginnersList: `, this.beginnersList());
+    });
+
     effect(() => {
       console.log(`Beginner courses: `, this.beginnerCourses());
       console.log(`Advanced courses: `, this.advancedCourses());

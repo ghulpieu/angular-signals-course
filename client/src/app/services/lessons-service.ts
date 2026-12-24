@@ -29,4 +29,9 @@ export class LessonsService {
     const response = await firstValueFrom(lessons$);
     return response.lessons;
   }
+
+  async saveLesson(lessonId: string, changes: Partial<ILesson>): Promise<ILesson> {
+    const saveLesson$ = this.http.put<ILesson>(`${this.env.apiRoot}/lessons/${lessonId}`, changes);
+    return firstValueFrom(saveLesson$);
+  }
 }

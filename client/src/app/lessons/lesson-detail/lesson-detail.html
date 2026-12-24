@@ -3,12 +3,12 @@
 
   <div class="form-control edit-lesson">
     <label for="lesson">Lesson title:</label>
-    <input id="lesson" placeholder="Enter course title" />
+    <input #input id="lesson" placeholder="Enter course title" [value]="lesson()?.description" />
   </div>
 </div>
 
 <div class="form-actions">
-  <button class="btn" type="button">Save</button>
+  <button class="btn" type="button" (click)="onSave(input.value)">Save</button>
 
-  <button class="btn" type="button">Cancel</button>
+  <button class="btn" type="button" (click)="onCancel()">Cancel</button>
 </div>

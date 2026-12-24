@@ -6,6 +6,7 @@
   <mat-tab-group preserveContent>
     <mat-tab label="Beginners">
       <courses-card-list
+        #beginnersList
         [courses]="beginnerCourses()"
         (courseDeleted)="onCourseDeleted($event)"
         (courseUpdated)="onCourseUpdated($event)"
@@ -16,6 +17,7 @@
       <ng-template matTabContent>
         @defer (on immediate) {
           <courses-card-list
+            #advancedList
             [courses]="advancedCourses()"
             (courseDeleted)="onCourseDeleted($event)"
             (courseUpdated)="onCourseUpdated($event)"
