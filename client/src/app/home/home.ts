@@ -1,26 +1,10 @@
-import {
-  Component,
-  computed,
-  effect,
-  inject,
-  Injector,
-  OnInit,
-  signal,
-  viewChild,
-} from '@angular/core';
-import {
-  outputFromObservable,
-  outputToObservable,
-  toObservable,
-  toSignal,
-} from '@angular/core/rxjs-interop';
+import { Component, computed, effect, inject, signal, viewChild } from '@angular/core';
+import '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTab, MatTabContent, MatTabGroup } from '@angular/material/tabs';
-import { catchError, from, throwError } from 'rxjs';
 
 import { CoursesCardList } from '../courses-card-list/courses-card-list';
 import { openEditCourseDialog } from '../edit-course-dialog/edit-course-dialog';
-import { LoadingService } from '../loading/loading-service';
 import { MessagesService } from '../messages/messages-service';
 import { ICourse, sortCoursesBySeqNo } from '../models/course';
 import { CoursesService } from '../services/courses-service';

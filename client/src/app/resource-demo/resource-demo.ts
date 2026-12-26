@@ -1,4 +1,4 @@
-import { Component, effect, inject, resource, signal } from '@angular/core';
+import { Component, effect, resource, signal } from '@angular/core';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 import { environment } from '../../environments/environment';
@@ -15,7 +15,19 @@ export class ResourceDemo {
 
   readonly search = signal<string>('');
 
-  readonly lessons = signal<ILesson[]>([]);
+  readonly lessons = resource<ILesson[], { search: string }>({
+    params: () => ({
+      search: this.search(),
+    }),
+    loader: async ({ params, abortSignal }) => {
+      const response = await fetch(
+        `${this.env.apiRoot}/search-lessons?query=${params.search}&courseId=18`,
+        { signal: abortSignal },
+      );
+      const json = await response.json();
+      return json.lessons;
+    },
+  });
 
   constructor() {
     effect(() => {
